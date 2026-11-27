@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logicstation</title>
+<meta name="theme-color" content="#3646B8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Logicstation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">∴</span><span>Logicstation</span></div>
+    <div class="systems" id="systems" role="group" aria-label="Reasoning system"></div>
+  </header>
+  <div class="body" id="body">
+    <nav class="side" id="side" aria-label="Sections"></nav>
+    <section class="pane arg" id="argPane" aria-label="Argument">
+      <div class="card">
+        <label for="arg" class="small muted" style="font-weight:600">Your argument</label>
+        <textarea id="arg" rows="4" placeholder="Write it in English, e.g. If it rains, the streets are wet. The streets are wet. So it rained. Or in symbols: P → Q, Q ⊢ P" spellcheck="true"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="go">Analyse</button>
+          <button class="btn ghost small" id="save">Save</button>
+          <button class="btn ghost small" id="tonotes">Send to notes</button>
+        </div>
+        <div class="chips" id="examples" style="margin-top:10px"></div>
+      </div>
+      <div id="argOut" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+    </section>
+    <main class="pane" id="main" aria-live="polite"></main>
+  </div>
+  <nav class="bottom" id="bottom" aria-label="Sections"></nav>
+</div>
+<script src="engine.js"></script>
+<script src="fitch-core.js"></script>
+<script src="lwb-core.js"></script>
+<script src="modal-tableau.js"></script>
+<script src="helpers.js"></script>
+<script src="learn-data.js"></script>
+<script src="reason-data.js"></script>
+<script src="sets.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+<script src="nd.js"></script>
+</body>
+</html>
